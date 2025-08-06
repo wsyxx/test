@@ -1,0 +1,1 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.inspur.edp.commonmodel.core.session.config.SessionConfigServiceConfig

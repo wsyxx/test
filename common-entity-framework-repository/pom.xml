@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2020 - present, Inspur Genersoft Co., Ltd.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~       http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>common-entity-framework-repository</artifactId>
+    <parent>
+        <groupId>com.inspur.edp</groupId>
+        <artifactId>business-entity-framework</artifactId>
+        <version>0.3.3-SNAPSHOT</version>
+    </parent>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-boot-starter-i18n</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-boot-starter-data</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-boot-starter-application-context</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-entity-framework-spi</artifactId>
+        </dependency>
+        <dependency>
+            <artifactId>caf-i18n-api</artifactId>
+            <groupId>io.iec.edp</groupId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-entity-framework-entity</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>cef-api</artifactId>
+                    <groupId>com.inspur.edp</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>caf-i18n-framework-api</artifactId>
+                    <groupId>io.iec.edp</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-entity-framework-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-entity-framework-core</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>caf-boot-core-session</artifactId>
+                    <groupId>io.iec.edp</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>cef-entity</artifactId>
+                    <groupId>com.inspur.edp</groupId>
+                </exclusion>
+            </exclusions>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>business-entity-framework-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>javax.persistence</groupId>
+            <artifactId>javax.persistence-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>javax.transaction</groupId>
+            <artifactId>javax.transaction-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-dbaccess</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.inspur.edp</groupId>
+                    <artifactId>cef-api</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.inspur.edp</groupId>
+                    <artifactId>cef-spi</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.inspur.edp</groupId>
+                    <artifactId>cef-entity</artifactId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>caf-i18n-framework-api</artifactId>
+                    <groupId>io.iec.edp</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-logging</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>svc-expression-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-database-object-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>debugtool-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

@@ -1,0 +1,4 @@
+org.springframework.beans.factory.config.BeanFactoryPostProcessor=com.inspur.edp.cef.core.config.CustomizeBeanFactoryPostProcessor
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.inspur.edp.cef.core.commonstructure.CefCommonDataExtensionAutoConfig,\
+com.inspur.edp.cef.core.valuegetter.BefCefValueGetterServiceAutoConfig,\
+com.inspur.edp.cef.core.config.CefServiceConfig

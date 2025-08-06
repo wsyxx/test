@@ -1,0 +1,3 @@
+com.inspur.edp.bef.builtincomponents.auth.ErpStyleDataPermissionController
+com.inspur.edp.bef.builtincomponents.auth.OAStyleDataPermissionController
+com.inspur.edp.bef.builtincomponents.auth.PermRuleDataPermissionController

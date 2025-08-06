@@ -1,0 +1,37 @@
+/*
+ *    Copyright © OpenAtom Foundation.
+ *
+ *    Licensed under the Apache License, Version 2.0 (the "License");
+ *    you may not use this file except in compliance with the License.
+ *    You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the License is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the License for the specific language governing permissions and
+ *    limitations under the License.
+ */
+
+package com.inspur.edp.cef.spi.extend.entity;
+
+import com.inspur.edp.cef.spi.determination.IEntityRTDtmAssembler;
+import com.inspur.edp.cef.spi.extend.datatype.ICefDataTypeExtend;
+import com.inspur.edp.cef.spi.validation.IEntityRTValidationAssembler;
+
+import java.util.List;
+import java.util.Map;
+
+public interface ICefEntityExtend extends ICefDataTypeExtend {
+
+    List<ICefAddedChildEntityExtend> getAddedChilds();
+
+    ICefEntityExtend getChildEntity(String childCode);
+
+    void addExtDtm(IEntityRTDtmAssembler assembler, String x);
+
+    void addExtVal(IEntityRTValidationAssembler assembler, String x);
+
+    Map<String, Integer> getExtendLengthInfos();
+}

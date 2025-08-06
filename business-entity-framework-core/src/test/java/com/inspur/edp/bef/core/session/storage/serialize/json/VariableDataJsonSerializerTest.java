@@ -1,0 +1,125 @@
+package com.inspur.edp.bef.core.session.storage.serialize.json;
+
+import com.inspur.edp.bef.core.session.BefBizContext;
+import com.inspur.edp.bef.core.session.BefBizContextSerializer;
+import com.inspur.edp.bef.core.session.Person;
+import io.iec.edp.caf.core.context.BizContextExpirationPolicy;
+import org.junit.jupiter.api.Test;
+import org.redisson.misc.Hash;
+
+import java.math.BigDecimal;
+import java.time.ZonedDateTime;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * @author: wangmj
+ * @date: 2025/4/18
+ * @Description:
+ **/
+class VariableDataJsonSerializerTest {
+    @Test
+    public void serializeTest(){
+        VariableSerializer variableSerializer = new VariableSerializer();
+        BefBizContext befBizContext = new BefBizContext("aaa", ZonedDateTime.now(), null,
+                new BizContextExpirationPolicy() {
+                    @Override
+                    public boolean isExpired() {
+                        return false;
+                    }
+                });
+        befBizContext.setSessionId("sessiaaaa");
+        String json = variableSerializer.serialize((HashMap<String, Object>) befBizContext.getItems());
+        HashMap desMap = variableSerializer.deserialize((String) json);
+        String json2 = variableSerializer.serialize(desMap);
+        assert  json.equals(json2);
+
+        Hashtable hashTable = new Hashtable<>();
+        hashTable.put("a","字符串");
+        hashTable.put("b",123.04);
+        hashTable.put("c",true);
+        hashTable.put("d",new Person("Tom's son",10));
+        befBizContext.put("hashTable", hashTable);
+
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        linkedHashMap.put("1", "1");
+        linkedHashMap.put("2", "2");
+        linkedHashMap.put("3", "3");
+        linkedHashMap.put("4", hashTable);
+        befBizContext.put("linkedHashMap", linkedHashMap);
+
+        json = variableSerializer.serialize((HashMap<String, Object>) befBizContext.getItems());
+        desMap = variableSerializer.deserialize((String) json);
+        json2 = variableSerializer.serialize(desMap);
+        assert  json.equals(json2);
+
+
+        assert  json.equals(json2);
+        //普通字符串Test
+        befBizContext.getItems().clear();
+        befBizContext.put("a","字符串");
+        befBizContext.put("b",123.04);
+        befBizContext.put("c",true);
+        befBizContext.put("a1", 123);
+        befBizContext.put("a2", (float)123.04);
+        befBizContext.put("a3", new BigDecimal("123.04"));
+        java.util.Date date = new Date();
+        befBizContext.put("a4", date);
+        json = variableSerializer.serialize((HashMap<String, Object>) befBizContext.getItems());
+        desMap = variableSerializer.deserialize((String) json);
+        json2 = variableSerializer.serialize(desMap);
+        assert  json.equals(json2);
+
+
+        HashMap<String,Object> map = new HashMap<>();
+        map.put("a","字符串");
+        map.put("b",123.04);
+        map.put("c",true);
+        map.put("d",new Person("Tom's son",10));
+        befBizContext.put("d", map);
+        befBizContext.put("e", new Person("Tom",40));
+        BigDecimal bigDecimal =  new BigDecimal(40.2);
+        befBizContext.put("f",bigDecimal);
+
+        HashMap<String, Object> testMap = new HashMap<>();
+        testMap.put("test1", "123");
+        testMap.put("person", new Person("Tom",40));
+        List<String> list = new ArrayList<>();
+        list.add("11");
+        list.add("12");
+        list.add("13");
+        testMap.put("list", list);
+        testMap.put("b1", 123);
+        testMap.put("b2", true);
+        testMap.put("b3", 123.04);
+        testMap.put("b4", map);
+        befBizContext.put("g", testMap);
+
+        HashSet<String> hashSet = new HashSet<>();
+        hashSet.add("11");
+        hashSet.add("12");
+        hashSet.add("13");
+        befBizContext.put("hashset", hashSet);
+
+        Hashtable hashTable2 = new Hashtable<>();
+        hashTable2.put("a","字符串");
+        hashTable2.put("b",123.04);
+        hashTable2.put("c",true);
+        hashTable2.put("d",new Person("Tom's son",10));
+        befBizContext.put("hashTable", hashTable2);
+        befBizContext.put("c1", testMap);
+        befBizContext.put("c2", 123);
+        befBizContext.put("c3", "123");
+        befBizContext.put("c4", list);
+        befBizContext.put("c6", hashTable2);
+        json = variableSerializer.serialize((HashMap<String, Object>) befBizContext.getItems());
+        desMap = variableSerializer.deserialize((String) json);
+        json2 = variableSerializer.serialize(desMap);
+        befBizContext.put("c5", null);
+        json = variableSerializer.serialize((HashMap<String, Object>) befBizContext.getItems());
+        desMap = variableSerializer.deserialize((String) json);
+        json2 = variableSerializer.serialize(desMap);
+
+    }
+}

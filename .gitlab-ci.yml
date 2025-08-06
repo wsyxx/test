@@ -1,0 +1,46 @@
+include:
+  - https://repos.iec.io/gitlab-ci/template/experimental/.standard-maven-project.yml
+
+
+
+variables:
+  # Java
+  JAVA_DOCKER_IMAGE: registry.inspures.com/public/docker.io/library/eclipse-temurin:8-jdk
+  # Maven
+  ALLOW_PUBLISHING_TO_MAVEN_REPO: "true"
+  POSTGRES_PASSWORD: postgres
+
+  # Review
+  ALLOW_UPGRADE_REVIEW_ENVIRONMENT: "true"
+  ALLOW_REMOVE_REVIEW_ENVIRONMENT: "false"
+
+.services-for-maven-tests:
+  services:
+    #    - name: redis:latest
+    #      alias: redis
+    - name: postgres:11
+      alias: postgres
+
+.refs-to-review:
+  only:
+    refs:
+      - main
+#      - 42-pipeline
+
+# .refs-to-publish-snapshot:
+#   only:
+#     refs:
+#       - main
+
+# .refs-to-publish-release:
+#   only:
+#     refs:
+#       - tags
+
+
+.refs-to-publish:
+  only:
+    refs:
+      - main
+      - tags
+      - f_refact

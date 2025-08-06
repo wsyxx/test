@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.inspur.edp.cef.repository.adaptoritem.DBExtendInfoAutoConfig,\
+com.inspur.edp.cef.repository.repo.BefRepositoryConfig

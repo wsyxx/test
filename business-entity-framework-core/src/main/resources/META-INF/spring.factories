@@ -1,0 +1,9 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.inspur.edp.bef.core.session.BefSessionServiceAutoConfiguration,\
+com.inspur.edp.bef.core.action.save.LcpSaveActionConfig,\
+com.inspur.edp.bef.core.action.save.saveEvent.EventConf,\
+com.inspur.edp.bef.core.lcp.StandardLcpExtendAutoConfig,\
+com.inspur.edp.bef.core.service.BeanConfigService,\
+com.inspur.edp.bef.core.runtimeconfig.RuntimeConfigServiceConf,\
+com.inspur.edp.bef.core.session.distributed.close.SessionCacheRpcConfig,\
+com.inspur.edp.bef.core.logger.BefSessionLoggerTraceConfig,\
+com.inspur.edp.bef.core.session.SessionSpringConfiguration
