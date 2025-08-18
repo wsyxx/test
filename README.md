@@ -77,7 +77,7 @@ Java，开发框架SpringBoot
 
 ### 参与贡献
 
-参与贡献，请参照[如何贡献](https://gitee.com/ubml/community/blob/master/CONTRIBUTING.md)获取帮助。
+参与贡献，请参照[如何贡献](https://gitee.com/ubml/community/blob/master/CONTRIBUTING.md)获取帮助。       
 
 
 
